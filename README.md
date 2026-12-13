@@ -97,7 +97,7 @@ Cada receita pertence a um usuário, cada rampa pertence a uma receita e cada lo
 
 ## Entidades planejadas, ainda sem migrations na `main`
 
-O arquivo [`diagrama_mer_planejado.mmd`](diagrama_mer_planejado.mmd) separa as entidades previstas e a adição `temperatures.active_temperature`. `lots` (29/10/2026) e `login_history` (02/11/2026) saíram deste bloco porque já têm migration; `analyses` não possui migration na `main` (escopo vigente na [#66](https://github.com/conloq/mash/issues/66)). `iodine_configs` vem do schema complementar, ainda sem migration da API. Os nomes `Telemetria_IOT` e `Registro`, citados na #87, não têm definição canônica de colunas e por isso não foram desenhados. Nenhum desses elementos representa o schema atualmente aplicado à API.
+O arquivo [`diagrama_mer_planejado.mmd`](diagrama_mer_planejado.mmd) separa as entidades previstas e a adição `temperatures.active_temperature`. `lots` (29/10/2026) e `login_history` (02/11/2026) saíram deste bloco porque já têm migration; `analyses` não possui migration na `main` (escopo vigente no roteiro [conloq/documentation#56](https://github.com/conloq/documentation/issues/56), antigo `conloq/mash#66`). `iodine_configs` vem do schema complementar, ainda sem migration da API. Os nomes `Telemetria_IOT` e `Registro`, citados na #87, não têm definição canônica de colunas e por isso não foram desenhados. Nenhum desses elementos representa o schema atualmente aplicado à API.
 
 ## Colunas físicas do modelo atualizado
 
@@ -205,7 +205,7 @@ Os testes de schema que criam dados ou fazem rollback devem usar banco descartá
 
 - Implementado e observado: `users`, `recipes`, `temperatures` e `SequelizeMeta`.
 - Implementado nas migrations, sem conferência em banco: `lots` ([#31](https://github.com/conloq/mash/issues/31)) e `login_history` ([#102](https://github.com/conloq/mash/issues/102)).
-- Escopo por semestre e funcionalidades fora do banco atual: consultar a [#66](https://github.com/conloq/mash/issues/66) e a documentação geral em [`conloq/documentation`](https://github.com/conloq/documentation/blob/main/geral/README.md).
+- Escopo por semestre e funcionalidades fora do banco atual: consultar o roteiro [conloq/documentation#56](https://github.com/conloq/documentation/issues/56) e a documentação geral em [`conloq/documentation`](https://github.com/conloq/documentation/blob/main/geral/README.md).
 - Sensores, leituras IoT, reprocessamento e avaliações são futuros; não aparecem no MER como implementados.
 
 ## Complemento de schema solicitado em 21/10/2026
@@ -236,3 +236,7 @@ Para validar o DDL, usar banco vazio descartável: primeiro `schema-api.sql`, de
 | `legacy/README.md` | Documentação anterior, preservada como histórico |
 
 O SQL legado fica preservado para rastreabilidade. Não executar `mash.sql` para criar ou atualizar o banco da API. Não há dados de usuários ou credenciais nos arquivos de evidência.
+
+## Como contribuir
+
+Este repo segue o fluxo de trabalho do Mash, o mesmo dos outros repos da org, sem fluxo próprio: issue neste repo pelo template "Especificação", Draft até ser checada, Ready só na Sprint Planning, branch `<tipo>/<N>-<descricao-curta>`, PR com `Closes #N` e merge pelo Haimon. Passo a passo e mapa de onde criar cada issue: [`conloq/.github/FLUXO.md`](https://github.com/conloq/.github/blob/main/FLUXO.md). Migration que muda o schema da API é issue do `conloq/Back-End` (as migrations ficam lá).
