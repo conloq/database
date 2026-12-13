@@ -205,7 +205,7 @@ Os testes de schema que criam dados ou fazem rollback devem usar banco descartá
 
 - Implementado e observado: `users`, `recipes`, `temperatures` e `SequelizeMeta`.
 - Implementado nas migrations, sem conferência em banco: `lots` ([#31](https://github.com/conloq/mash/issues/31)) e `login_history` ([#102](https://github.com/conloq/mash/issues/102)).
-- Escopo por semestre e funcionalidades fora do banco atual: consultar a [#66](https://github.com/conloq/mash/issues/66) e a documentação geral em [`conloq/documentation`](https://github.com/conloq/documentation/blob/main/geral/README.md).
+- Escopo por semestre e funcionalidades fora do banco atual: consultar o roteiro [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (antigo `conloq/mash#66`) e a documentação geral em [`conloq/documentation`](https://github.com/conloq/documentation/blob/main/geral/README.md).
 - Sensores, leituras IoT, reprocessamento e avaliações são futuros; não aparecem no MER como implementados.
 
 ## Complemento de schema solicitado em 21/10/2026
